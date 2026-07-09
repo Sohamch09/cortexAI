@@ -43,14 +43,14 @@ Rather than building a monolithic backend, CortexAI decouples core domain logic 
                                     v
                        +-------------------------+
                        |       API Gateway       |
-                       |      (Port: 5000)       |
+                       |      (Port: 8000)       |
                        +----+---------------+----+
                             |               |
             Proxy (/auth)   |               |   Proxy (/ai, /agent)
                             v               v
             +-------------------+       +-------------------+
             |  Auth Service     |       |  AI / Agent Svc   |
-            |  (Port: 5001)     |       |  (Upcoming)       |
+            |  (Port: 8001)     |       |  (Upcoming)       |
             +---------+---------+       +-------------------+
                       |
                       v
