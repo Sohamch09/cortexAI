@@ -1,0 +1,160 @@
+# 🧠 CortexAI — Multi-Agent AI Platform
+
+<div align="center">
+
+**A Scalable, Microservice-Driven Multi-Agent AI Ecosystem**
+
+[![Architecture: Microservices](https://img.shields.io/badge/Architecture-Microservices-blue.svg)](https://github.com/Sohamch09/cortexAI)
+[![Stack: MERN](https://img.shields.io/badge/Stack-MERN%20%2F%20Node.js-339933.svg)](https://nodejs.org/)
+[![Database: MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248.svg)](https://www.mongodb.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+</div>
+
+---
+
+## 🌟 Overview
+
+**CortexAI** is a next-generation **Multi-Agent AI Platform** designed from the ground up using a clean **Microservices Architecture**. It enables autonomous AI agents to collaborate, process workflows, and interact with authenticated users through a robust, centralized gateway.
+
+Rather than building a monolithic backend, CortexAI decouples core domain logic into lightweight, highly focused services orchestrated behind an enterprise-ready **API Gateway**.
+
+---
+
+## ✨ Key Features
+
+- **🛡️ Centralized API Gateway:** Serves as the single entry point for all frontend client requests, routing traffic dynamically using `express-http-proxy`.
+- **🔐 Dedicated Auth Microservice:** Manages user authentication and identity persistence in **MongoDB**, designed to integrate seamlessly with **Firebase Authentication**.
+- **🤖 Multi-Agent Orchestration Ready:** Architected to support specialized autonomous AI agents (powered by LangGraph / LLM pipelines) running as independent microservices.
+- **⚡ Modern ES Module Ecosystem:** Built with modern Node.js (`type: "module"`), Express 5, and Mongoose.
+- **📈 Progressive & Tracked Development:** Comprehensive day-by-day architectural progress logs included in the repository.
+
+---
+
+## 🏗️ System Architecture
+
+```
+                       +-------------------------+
+                       |    Frontend Client      |
+                       |  (React / Next.js Web)  |
+                       +------------+------------+
+                                    |
+                                    | HTTP / REST
+                                    v
+                       +-------------------------+
+                       |       API Gateway       |
+                       |      (Port: 5000)       |
+                       +----+---------------+----+
+                            |               |
+            Proxy (/auth)   |               |   Proxy (/ai, /agent)
+                            v               v
+            +-------------------+       +-------------------+
+            |  Auth Service     |       |  AI / Agent Svc   |
+            |  (Port: 5001)     |       |  (Upcoming)       |
+            +---------+---------+       +-------------------+
+                      |
+                      v
+             +-----------------+
+             |   MongoDB DB    |
+             +-----------------+
+```
+
+---
+
+## 📂 Project Structure
+
+```
+cortexAI/
+├── README.md                    # Project Documentation
+├── DAY_1_PROGRESS.md            # Day 1 Architectural Setup Note
+├── DAY_2_PROGRESS.md            # Day 2 Auth & Gateway Integration Note
+├── backend/
+│   ├── gateway/                 # 🌐 API Gateway Service
+│   │   ├── index.js             # Gateway routes & microservice proxies
+│   │   └── package.json
+│   ├── services/
+│   │   └── auth/                # 🔐 Authentication Microservice
+│   │       ├── config/db.js     # MongoDB connection setup
+│   │       ├── model/           # Mongoose schemas (user.model.js)
+│   │       ├── index.js         # Auth service API server
+│   │       └── package.json
+│   └── shared/                  # 🔗 Shared utilities & types across services
+└── frontend/                    # 🖥️ Client Web Application
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+| :--- | :--- |
+| **API Gateway** | Node.js, Express 5, `express-http-proxy`, `dotenv` |
+| **Auth Service** | Node.js, Express 5, Mongoose (MongoDB ODM) |
+| **Database** | MongoDB / MongoDB Atlas |
+| **Identity** | Firebase Authentication (Frontend + Backend Verification) |
+| **AI Workflows** | LangGraph / LLM Orchestration *(Upcoming Services)* |
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+### Prerequisites
+- **Node.js** (v18+ recommended)
+- **MongoDB** instance (Local or MongoDB Atlas)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Sohamch09/cortexAI.git
+cd cortexAI
+```
+
+### 2. Configure Environment Variables
+Create `.env` files in each service directory:
+
+#### `backend/gateway/.env`
+```env
+PORT=5000
+AUTH_SERVICE=http://localhost:5001
+```
+
+#### `backend/services/auth/.env`
+```env
+PORT=5001
+MONGODB_URI=mongodb://localhost:27017/cortexAI
+```
+
+### 3. Run Microservices Concurrently
+
+Open two terminal windows:
+
+#### Terminal 1 — Start the API Gateway:
+```bash
+cd backend/gateway
+npm install
+npm run dev
+```
+
+#### Terminal 2 — Start the Auth Microservice:
+```bash
+cd backend/services/auth
+npm install
+npm run dev
+```
+
+### 4. Verify Services
+- **Gateway Health Check:** `GET http://localhost:5000/`
+- **Auth Proxy Request:** `GET http://localhost:5000/auth/` *(Proxies automatically to Auth service at port 5001)*
+
+---
+
+## 📅 Development Progress Log
+
+We document our architecture decisions and milestones daily:
+- [Day 1 Progress Note](./DAY_1_PROGRESS.md) — Foundational Scaffolding & Monorepo Layout
+- [Day 2 Progress Note](./DAY_2_PROGRESS.md) — Auth Microservice Setup, MongoDB Integration & Gateway Reverse Proxying
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
