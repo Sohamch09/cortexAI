@@ -68,14 +68,21 @@ cortexAI/
 ├── README.md                    # Project Documentation
 ├── DAY_1_PROGRESS.md            # Day 1 Architectural Setup Note
 ├── DAY_2_PROGRESS.md            # Day 2 Auth & Gateway Integration Note
+├── DAY_3_PROGRESS.md            # Day 3 Firebase Admin & MVC Layout Note
 ├── backend/
 │   ├── gateway/                 # 🌐 API Gateway Service
 │   │   ├── index.js             # Gateway routes & microservice proxies
 │   │   └── package.json
 │   ├── services/
 │   │   └── auth/                # 🔐 Authentication Microservice
-│   │       ├── config/db.js     # MongoDB connection setup
+│   │       ├── config/
+│   │       │   ├── db.js        # MongoDB connection setup
+│   │       │   └── firebase.js  # Firebase Admin SDK initialization
+│   │       ├── controllers/
+│   │       │   └── auth.controller.js # Auth controllers & OAuth flow
 │   │       ├── model/           # Mongoose schemas (user.model.js)
+│   │       ├── routes/          # Express route definitions
+│   │       ├── serviceAccountKey.json # Firebase service account credentials
 │   │       ├── index.js         # Auth service API server
 │   │       └── package.json
 │   └── shared/                  # 🔗 Shared utilities & types across services
@@ -89,9 +96,9 @@ cortexAI/
 | Component | Technologies |
 | :--- | :--- |
 | **API Gateway** | Node.js, Express 5, `express-http-proxy`, `dotenv` |
-| **Auth Service** | Node.js, Express 5, Mongoose (MongoDB ODM) |
+| **Auth Service** | Node.js, Express 5, Mongoose (MongoDB ODM), `firebase-admin` |
 | **Database** | MongoDB / MongoDB Atlas |
-| **Identity** | Firebase Authentication (Frontend + Backend Verification) |
+| **Identity** | Firebase Authentication (Frontend OAuth + Backend Admin Verification) |
 | **AI Workflows** | LangGraph / LLM Orchestration *(Upcoming Services)* |
 
 ---
@@ -152,6 +159,7 @@ npm run dev
 We document our architecture decisions and milestones daily:
 - [Day 1 Progress Note](./DAY_1_PROGRESS.md) — Foundational Scaffolding & Monorepo Layout
 - [Day 2 Progress Note](./DAY_2_PROGRESS.md) — Auth Microservice Setup, MongoDB Integration & Gateway Reverse Proxying
+- [Day 3 Progress Note](./DAY_3_PROGRESS.md) — Firebase Admin SDK Integration & MVC Auth Microservice Layout
 
 ---
 
