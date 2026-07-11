@@ -69,6 +69,7 @@ cortexAI/
 ├── DAY_1_PROGRESS.md            # Day 1 Architectural Setup Note
 ├── DAY_2_PROGRESS.md            # Day 2 Auth & Gateway Integration Note
 ├── DAY_3_PROGRESS.md            # Day 3 Firebase Admin & MVC Layout Note
+├── DAY_4_PROGRESS.md            # Day 4 React+Vite Frontend & Token Verification Note
 ├── backend/
 │   ├── gateway/                 # 🌐 API Gateway Service
 │   │   ├── index.js             # Gateway routes & microservice proxies
@@ -79,14 +80,15 @@ cortexAI/
 │   │       │   ├── db.js        # MongoDB connection setup
 │   │       │   └── firebase.js  # Firebase Admin SDK initialization
 │   │       ├── controllers/
-│   │       │   └── auth.controller.js # Auth controllers & OAuth flow
+│   │       │   └── auth.controller.js # Auth controllers & verifyIdToken logic
 │   │       ├── model/           # Mongoose schemas (user.model.js)
 │   │       ├── routes/          # Express route definitions
-│   │       ├── serviceAccountKey.json # Firebase service account credentials
 │   │       ├── index.js         # Auth service API server
 │   │       └── package.json
 │   └── shared/                  # 🔗 Shared utilities & types across services
-└── frontend/                    # 🖥️ Client Web Application
+└── frontend/                    # 🖥️ Client Web Application (React 19 + Vite + Tailwind v4)
+    ├── src/App.jsx              # Google OAuth login interface
+    └── utils/firebase.js        # Firebase Client SDK & GoogleAuthProvider
 ```
 
 ---
@@ -95,10 +97,11 @@ cortexAI/
 
 | Component | Technologies |
 | :--- | :--- |
+| **Frontend Client** | React 19, Vite, Tailwind CSS v4, Firebase Client SDK v12 |
 | **API Gateway** | Node.js, Express 5, `express-http-proxy`, `dotenv` |
 | **Auth Service** | Node.js, Express 5, Mongoose (MongoDB ODM), `firebase-admin` |
 | **Database** | MongoDB / MongoDB Atlas |
-| **Identity** | Firebase Authentication (Frontend OAuth + Backend Admin Verification) |
+| **Identity** | Firebase Authentication (Frontend OAuth Popup + Backend verifyIdToken) |
 | **AI Workflows** | LangGraph / LLM Orchestration *(Upcoming Services)* |
 
 ---
@@ -160,6 +163,7 @@ We document our architecture decisions and milestones daily:
 - [Day 1 Progress Note](./DAY_1_PROGRESS.md) — Foundational Scaffolding & Monorepo Layout
 - [Day 2 Progress Note](./DAY_2_PROGRESS.md) — Auth Microservice Setup, MongoDB Integration & Gateway Reverse Proxying
 - [Day 3 Progress Note](./DAY_3_PROGRESS.md) — Firebase Admin SDK Integration & MVC Auth Microservice Layout
+- [Day 4 Progress Note](./DAY_4_PROGRESS.md) — Frontend React+Vite+Tailwind Setup & Firebase ID Token Verification Pipeline
 
 ---
 
