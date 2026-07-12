@@ -70,6 +70,7 @@ cortexAI/
 ├── DAY_2_PROGRESS.md            # Day 2 Auth & Gateway Integration Note
 ├── DAY_3_PROGRESS.md            # Day 3 Firebase Admin & MVC Layout Note
 ├── DAY_4_PROGRESS.md            # Day 4 React+Vite Frontend & Token Verification Note
+├── DAY_5_PROGRESS.md            # Day 5 Full-Stack Auth Pipeline & Bug Resolution Note
 ├── backend/
 │   ├── gateway/                 # 🌐 API Gateway Service
 │   │   ├── index.js             # Gateway routes & microservice proxies
@@ -164,6 +165,7 @@ We document our architecture decisions and milestones daily:
 - [Day 2 Progress Note](./DAY_2_PROGRESS.md) — Auth Microservice Setup, MongoDB Integration & Gateway Reverse Proxying
 - [Day 3 Progress Note](./DAY_3_PROGRESS.md) — Firebase Admin SDK Integration & MVC Auth Microservice Layout
 - [Day 4 Progress Note](./DAY_4_PROGRESS.md) — Frontend React+Vite+Tailwind Setup & Firebase ID Token Verification Pipeline
+- [Day 5 Progress Note](./DAY_5_PROGRESS.md) — End-to-End Full-Stack Authentication Pipeline & Bug Resolution Log
 
 ---
 
