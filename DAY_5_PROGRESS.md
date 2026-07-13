@@ -59,11 +59,11 @@ cortexAI/
      - Returns the persisted MongoDB user document to the React client:
        ```json
        {
-         "firebaseUid": "gcH37LOD2zcAGMdQ6OtQKDlQq042",
+         "firebaseUid": "Confidential",
          "name": "RSv",
-         "email": "rsv513169@gmail.com",
+         "email": "Confidential",
          "avatar": "https://lh3.googleusercontent.com/...",
-         "_id": "6a53cf3d583b7a04531bd0eb"
+         "_id": "Confidential"
        }
        ```
 
@@ -122,3 +122,4 @@ During integration testing across all three running services, we encountered and
    - Scaffold the dedicated AI microservice (`backend/services/ai` or `agent`) and configure reverse proxy routes (`/ai` or `/agent`) in the API Gateway.
 3. **Protected Routes & Middleware:**
    - Build Gateway/Auth middleware to protect private API endpoints requiring valid authentication cookies or tokens.
+  

@@ -3,6 +3,7 @@ import {app} from "../config/firebase.js"
 import User from "../model/user.model.js"
 import { createConnection } from "mongoose"
 import crypto from "crypto"
+import redis from "../../../shared/redis/redis.js"
 
 
 export const login =async(req,res)=>{
@@ -25,6 +26,12 @@ export const login =async(req,res)=>{
         }
 
         const seasonId=crypto.randomUUID()
+        await redis.set(`season-${seasonId}`,JSON.stringify({
+            userId:user._id,
+            name:user.name,
+            email:user.email,
+            avatar:user.avatar
+        }),"EX",7*24*60*60)
 
         res.cookie("season",seasonId,{
             httpOnly:true,
@@ -38,6 +45,15 @@ export const login =async(req,res)=>{
         return res.status(500).json({message:`login error ${error}`})
     }
 }
+
+export const logout=async(req,res)=>{
+    try{
+
+    }
+    catch(error){
+
+    }
+} 
 
 
 // for making this login controller ,first we have to know the controller , so for that we will create a frontend for better understanding.
