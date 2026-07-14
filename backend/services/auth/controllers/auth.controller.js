@@ -4,6 +4,7 @@ import User from "../model/user.model.js"
 import { createConnection } from "mongoose"
 import crypto from "crypto"
 import redis from "../../../shared/redis/redis.js"
+import { log } from "console"
 
 
 export const login =async(req,res)=>{
@@ -48,10 +49,13 @@ export const login =async(req,res)=>{
 
 export const logout=async(req,res)=>{
     try{
-
+        const seasonId=req.cookies?.season
+        await redis.del(`season-${seasonId}`)
+        res.clearCookie("season")
+        return res.status(200).json({message:"logout success"})
     }
     catch(error){
-
+        return res.status(500).json({message:`logout error ${error}`})
     }
 } 
 
