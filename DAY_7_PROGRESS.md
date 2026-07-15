@@ -83,7 +83,7 @@ cortexAI/
 
 1. **Apply `protect` Middleware to Gateway Routes:**
    - Attach the `protect` middleware to protected microservice routes inside `backend/gateway/index.js` (e.g., `/ai` or `/user/profile`).
-2. **AI Agent Microservice Scaffolding (`backend/services/ai`):**
-   - Initialize the autonomous AI agent microservice with LangGraph / LangChain support and connect it to the Gateway reverse proxy.
-3. **Frontend Dashboard Routing:**
+
+2. **Frontend Dashboard Routing:**
    - Set up React Router so that upon successful authentication, users are redirected from the `Home` login modal directly into the protected **CortexAI Agent Workspace Dashboard**.
+ 

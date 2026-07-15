@@ -73,6 +73,7 @@ cortexAI/
 ├── DAY_5_PROGRESS.md            # Day 5 Full-Stack Auth Pipeline & Bug Resolution Note
 ├── DAY_6_PROGRESS.md            # Day 6 Docker Compose Redis & Session Caching Note
 ├── DAY_7_PROGRESS.md            # Day 7 Gateway Auth Middleware & Glassmorphic UI Note
+├── DAY_8_PROGRESS.md            # Day 8 Protected Route Wiring & Session Awareness Note
 ├── backend/
 │   ├── gateway/                 # 🌐 API Gateway Service
 │   │   ├── index.js             # Gateway routes & microservice proxies
@@ -170,6 +171,7 @@ We document our architecture decisions and milestones daily:
 - [Day 5 Progress Note](./DAY_5_PROGRESS.md) — End-to-End Full-Stack Authentication Pipeline & Bug Resolution Log
 - [Day 6 Progress Note](./DAY_6_PROGRESS.md) — Docker Compose Redis Infrastructure, Shared `ioredis` Client & Distributed Session Caching Log
 - [Day 7 Progress Note](./DAY_7_PROGRESS.md) — API Gateway Distributed Redis Auth Middleware & Premium Glassmorphic UI Redesign Log
+- [Day 8 Progress Note](./DAY_8_PROGRESS.md) — Gateway Protected Route Wiring, getCurrentUser Controller & Frontend Session Awareness Log
 
 ---
 

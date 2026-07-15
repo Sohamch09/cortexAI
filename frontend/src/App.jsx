@@ -3,10 +3,19 @@ import React from 'react'
 import { auth, googleProvider } from '../utils/firebase'
 import api from '../utils/axios'
 import Home from './pages/Home'
+import { useEffect } from 'react'
+import getCurrentUser from './features/getCurrentUser'
 
  
 const App = () => {
- 
+
+  useEffect(()=>{
+    const getUser=async()=>{
+      await getCurrentUser()
+    }
+    getUser()
+  },[])
+
   return (
     <>
     <Home/>

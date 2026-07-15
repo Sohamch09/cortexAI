@@ -16,5 +16,6 @@ const protect=async(req,res,next)=>{
     catch(error){
         return res.status(500).json({message:`protect error ${error}`})
     }
-}  
+} 
 
+export default protect
