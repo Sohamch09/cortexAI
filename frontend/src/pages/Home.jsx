@@ -3,14 +3,19 @@ import { signInWithPopup } from 'firebase/auth'
 import { auth, googleProvider } from '../../utils/firebase'
 import api from '../../utils/axios'
 import { FcGoogle } from "react-icons/fc";
+import { useSelector, useDispatch } from 'react-redux';
+import { setUserData } from '../redux/UserSlice';
 
 
 const Home = () => {
+  const dispatch = useDispatch()
+  const { userdata } = useSelector(state => state.user)
+  console.log(userdata)
      const  handleLogin=async(token)=>{
     try{
       const {data}=await api.post("/api/auth/login",{token}) 
+      dispatch(setUserData(data))
       console.log(data);
-      
     }
     catch(error){
       console.log(error);
@@ -53,7 +58,8 @@ const Home = () => {
       {/* Subtle Grid Background Overlay */}
       <div className='absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none' />
       {/* Glassmorphic Login Modal Card */}
-      <div className='relative z-10 w-full max-w-md p-8 sm:p-10 mx-4 bg-[#121622]/80 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-[0_0_50px_-12px_rgba(99,102,241,0.25)] flex flex-col items-center'>
+      
+      {!userdata && <div className='relative z-10 w-full max-w-md p-8 sm:p-10 mx-4 bg-[#121622]/80 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-[0_0_50px_-12px_rgba(99,102,241,0.25)] flex flex-col items-center'>
         
         {/* Top Badge */}
         <div className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6 tracking-wide'>
@@ -89,7 +95,8 @@ const Home = () => {
             By signing in, you agree to CortexAI's Terms of Service & Privacy Policy.
           </p> */}
         {/* </div> */}
-      </div>
+      </div>}
+      
     </div>
   ) 
 }

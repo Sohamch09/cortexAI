@@ -5,16 +5,20 @@ import api from '../utils/axios'
 import Home from './pages/Home'
 import { useEffect } from 'react'
 import getCurrentUser from './features/getCurrentUser'
+import { useDispatch } from 'react-redux'
+import { setUserData } from './redux/UserSlice'
 
  
 const App = () => {
 
+  const dispatch=useDispatch()
   useEffect(()=>{
     const getUser=async()=>{
-      await getCurrentUser()
+      const data=await getCurrentUser()
+      dispatch(setUserData(data))
     }
     getUser()
-  },[])
+  },[dispatch])
 
   return (
     <>
