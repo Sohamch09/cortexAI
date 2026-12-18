@@ -34,3 +34,6 @@ __pycache__/
 venv/
 serviceAccountKey.json
 serviceAccountKey.json
+
+# Local notes — not for GitHub
+PROJECT_BREAKDOWN.md

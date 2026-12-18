@@ -32,7 +32,7 @@ export const getConversation=async (req,res) => {
 export const updateConversation=async (req,res) => {
     try{
         const{id,title}=req.body
-        const conversation=await Conversation.findByIdandUpdate(id,{
+        const conversation=await Conversation.findByIdAndUpdate(id,{
             title
         })
         return res.status(200).json(conversation)    
