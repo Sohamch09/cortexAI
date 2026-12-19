@@ -79,6 +79,7 @@ cortexAI/
 ├── DAY_11_PROGRESS.md           # Day 11 Chat Controllers, Message Model & Proxy Header Forwarding Note
 ├── DAY_12_PROGRESS.md           # Day 12 Chat Message Persistence, Route Wiring & Gateway Protect Integration Note
 ├── DAY_13_PROGRESS.md           # Day 13 Agent Microservice Scaffolding & Gateway /api/agent Routing Note
+├── DAY_14_PROGRESS.md           # Day 14 LangChain/LangGraph Setup, Specialist Agents & StateGraph Architecture Note
 ├── backend/
 │   ├── gateway/                 # 🌐 API Gateway Service
 │   │   ├── index.js             # Gateway routes & microservice proxies
@@ -182,6 +183,7 @@ We document our architecture decisions and milestones daily:
 - [Day 11 Progress Note](./DAY_11_PROGRESS.md) — Chat Conversation Controllers, Message Data Model & Gateway Proxy Header Identity Propagation
 - [Day 12 Progress Note](./DAY_12_PROGRESS.md) — Chat Message Persistence (saveMessages, getMessages), updateConversation, Route Wiring & Full Chat Architecture Diagram
 - [Day 13 Progress Note](./DAY_13_PROGRESS.md) — Agent Microservice Scaffolding (Port 8003), Gateway `/api/agent` Protected Proxy & Chat-Agent Architecture Diagram
+- [Day 14 Progress Note](./DAY_14_PROGRESS.md) — LangChain & LangGraph Setup, Shared `agentState`, 6 Specialist Agent Modules & Multi-Agent `StateGraph` Topology
 
 ---
 
