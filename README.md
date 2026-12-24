@@ -81,6 +81,7 @@ cortexAI/
 ├── DAY_13_PROGRESS.md           # Day 13 Agent Microservice Scaffolding & Gateway /api/agent Routing Note
 ├── DAY_14_PROGRESS.md           # Day 14 LangChain/LangGraph Setup, Specialist Agents & StateGraph Architecture Note
 ├── DAY_15_PROGRESS.md           # Day 15 Multi-Provider LLM Factory, Conditional Routing & Compiled LangGraph Note
+├── DAY_16_PROGRESS.md           # Day 16 Router Agent, chatAgent, Agent Controller & Route Wiring Note
 ├── backend/
 │   ├── gateway/                 # 🌐 API Gateway Service
 │   │   ├── index.js             # Gateway routes & microservice proxies
@@ -186,6 +187,7 @@ We document our architecture decisions and milestones daily:
 - [Day 13 Progress Note](./DAY_13_PROGRESS.md) — Agent Microservice Scaffolding (Port 8003), Gateway `/api/agent` Protected Proxy & Chat-Agent Architecture Diagram
 - [Day 14 Progress Note](./DAY_14_PROGRESS.md) — LangChain & LangGraph Setup, Shared `agentState`, 6 Specialist Agent Modules & Multi-Agent `StateGraph` Topology
 - [Day 15 Progress Note](./DAY_15_PROGRESS.md) — Multi-Provider LLM Factory (`Groq` & `Gemini`), Conditional Graph Edges, Terminal Edges & `workflow.compile()`
+- [Day 16 Progress Note](./DAY_16_PROGRESS.md) — Router Agent Implementation, `chatAgent`, Agent Controller (`axios` + `graph.invoke`) & `/chat` Route Wiring
 
 ---
 
